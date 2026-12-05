@@ -1,4 +1,52 @@
+import bcrypt from "bcrypt";
+import {Request, Response} from 'express'
+import User from "../../models/auth.js";
 
-async function register(req, res) {
-    
+async function register(req: Request, res: Response) {
+    try{
+
+    const {firstName, lastName, email, password} = req.body;
+
+    if(!firstName || !lastName || !email){
+        return res.status(400).json({
+            success: false,
+            message: "Invalid entry",
+        })
+    }
+
+    const existingUser = await User.findOne({ email });
+    if(existingUser){
+        return res.status(400).json({
+            success: false,
+            message: "invalid user",
+        })
+    }
+
+    const salt = await bcrypt.genSalt(10)
+    const hashedPassword = await bcrypt.hash(password, salt);
+
+    const registeredUser = await User.create({
+        firstName,
+        lastName,
+        email,
+        password: hashedPassword
+    })
+
+    if(registeredUser){
+        return res.status(201).json({
+            success: false,
+            message: "user successfully created",
+            data: registeredUser
+        })
+    }
+ }catch(err){
+    return res.status(400).json({
+        success: false,
+        message: "Unable to register user",
+    })
+ }
+
+
 }
+
+export default register
