@@ -14,12 +14,6 @@ async function server(){
     const PORT = process.env.PORT
     await connectDB(process.env.MONGO_URI!)
 
-    app.get('/', (req, res)=> {
-        return res.status(200).json({
-            message: 'successfully set up server'
-        })
-    })
-
     app.listen(PORT, ()=> {
         console.log(`Server listening at port ${PORT}`)
     })

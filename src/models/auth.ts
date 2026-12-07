@@ -6,7 +6,7 @@ export interface IUser extends Document {
     email: string,
     password: string
 }
-
+ 
  const UserSchema = new Schema<IUser>({
     firstName: {
         type: String,
