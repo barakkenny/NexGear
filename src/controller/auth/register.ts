@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import {Request, Response} from 'express';
+import type { Request, Response } from 'express';
 import User from "../../models/auth.js";
 
 async function register(req: Request, res: Response) {
@@ -38,6 +38,7 @@ async function register(req: Request, res: Response) {
             message: "Unable to create user",
         })
     }
+   
 
     return res.status(201).json({
         success: true,
