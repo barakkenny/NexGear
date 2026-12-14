@@ -20,4 +20,4 @@ export const loginSchema = z.object({
         .min(1, "Password is required")
 });
 
-export type LoginInput = z.infer<typeof loginSchema>;
+export type LoginInput = z.infer<typeof loginSchema>

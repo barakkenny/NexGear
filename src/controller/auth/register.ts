@@ -22,7 +22,7 @@ async function register(req: Request, res: Response) {
         })
     }
 
-    const salt = await bcrypt.genSalt(10)
+    const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
     const registeredUser = await User.create({
